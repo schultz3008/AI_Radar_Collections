@@ -35,7 +35,14 @@ for(const e of editions){
     assert.ok(chart.rows.every(row=>Number.isFinite(row[1])&&row[1]>=0&&row[1]<=chart.max));
   }
 }
-const code=read('index.html').match(/<script>\n([\s\S]*?)<\/script>/)[1];
+const html=read('index.html');
+const staticArchive=html.match(/<!-- STATIC_ARCHIVE_START -->([\s\S]*?)<!-- STATIC_ARCHIVE_END -->/);
+assert.ok(staticArchive,'Biblioteca estática ausente');
+assert.equal((staticArchive[1].match(/class="static-issue"/g)||[]).length,editions.length,'Arquivo estático desatualizado: rode node build-static.cjs');
+assert.equal((staticArchive[1].match(/class="case"/g)||[]).length,editions.reduce((n,e)=>n+e.cases.length,0));
+assert.match(staticArchive[1],/R\$ 88\.000/);
+assert.ok(html.indexOf('<meta name="description"') < html.indexOf('</head>'));
+const code=html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
 run(code);
 const count=()=> (get('cards').innerHTML.match(/class="case"/g)||[]).length;
 for(const e of editions){run('setActive('+e.id+')');assert.equal(count(),e.cases.length);}

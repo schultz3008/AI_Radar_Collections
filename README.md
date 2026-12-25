@@ -1,6 +1,6 @@
 # AI_Radar_Collections · Radar IA em Cobrança
 
-Painel estático (HTML, CSS e JavaScript), sem dependências externas, compilação, chaves ou backend. Inclui 3 edições de dezembro de 2026 e 20 referências reunidas a partir do histórico recuperável. **Não é a transcrição integral das edições originais.** Links de referência foram localizados durante a consolidação; os casos e hipóteses foram reescritos para visualização. Revise antes de publicar.
+Painel estático (HTML, CSS e JavaScript), sem dependências externas, chaves ou backend. Inclui 3 edições de dezembro de 2026 e 20 referências reunidas a partir do histórico recuperável. **Não é a transcrição integral das edições originais.** Links de referência foram localizados durante a consolidação; os casos e hipóteses foram reescritos para visualização. Revise antes de publicar.
 
 ## Publicação no GitHub + Cloudflare Pages
 
@@ -23,11 +23,13 @@ Consulte a documentação oficial para os nomes de menus e configurações: http
 
 ## Atualizar com uma nova edição
 
-Em `data.js`, adicione um objeto ao array `window.RADAR` conforme o esquema das edições anteriores. Use um ID inteiro único, título, data, resumo, experimento, carteira, desenho, KPIs, guardrails e array de cases. Cada case segue esta ordem: nome, região, tipo de evidência, tema, valor, rótulo, descrição, limitações, aplicação, link HTTPS. O painel gera a aba e os cards automaticamente. Os gráficos/destaques específicos das três primeiras edições são definidos em `index.html`. Para novas edições, inclua opcionalmente `highlights` (até quatro arrays [valor, rótulo, contexto]), `charts` (objetos {title, rows: [[rótulo, número, valor formatado, classe opcional base/hyp]], max, foot}), `sections` (objetos {title, paragraphs: [texto...]}) e um 11º elemento opcional em cada case: {methodology, sources: [{label, url}]}. As novas abas exibem automaticamente esses elementos.
+Em `data.js`, adicione um objeto ao array `window.RADAR` conforme o esquema das edições anteriores. Use um ID inteiro único, título, data, resumo, experimento, carteira, desenho, KPIs, guardrails e array de cases. Cada case segue esta ordem: nome, região, tipo de evidência, tema, valor, rótulo, descrição, limitações, aplicação, link HTTPS. O painel gera a aba e os cards automaticamente. Após qualquer mudança no data.js, execute `node build-static.cjs` para atualizar o HTML pre-renderizado com todos os dados (a biblioteca continua legível sem JavaScript). Depois, execute `node validate.cjs` e faça commit dos arquivos `data.js` e `index.html` juntos. Nunca publique dados novos sem regenerar o arquivo estático. Os gráficos/destaques específicos das três primeiras edições são definidos em `index.html`. Para novas edições, inclua opcionalmente `highlights` (até quatro arrays [valor, rótulo, contexto]), `charts` (objetos {title, rows: [[rótulo, número, valor formatado, classe opcional base/hyp]], max, foot}), `sections` (objetos {title, paragraphs: [texto...]}) e um 11º elemento opcional em cada case: {methodology, sources: [{label, url}]}. As novas abas exibem automaticamente esses elementos.
 
 A atualização semanal é solicitada à automação Radar IA em Cobrança do ChatGPT. Ela deve consultar o estado atual de `main`, acrescentar a nova edição sem reescrever o histórico, validar o esquema e realizar commit diretamente nessa branch. Se o acesso ou a validação falhar, reportar o erro sem afirmar que a publicação ocorreu. O repositório não utiliza GitHub Actions nem armazena credenciais.
 
-Teste local: `node validate.cjs` (Node.js, sem dependências).
+Teste local: `node build-static.cjs && node validate.cjs` (Node.js, sem dependências).
+
+Site oficial: https://radar.caioschultz.com.br/ · Contato: https://www.linkedin.com/in/caioschultz/
 
 ## Privacidade e metodologia
 

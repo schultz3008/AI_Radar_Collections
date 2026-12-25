@@ -1,0 +1,21 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=__dirname, input=path.join(root,'index.html');
+const state={window:{}};
+vm.runInNewContext(fs.readFileSync(path.join(root,'data.js'),'utf8'),state,{timeout:3000});
+const editions=state.window.RADAR;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'?esc(u.href):''}catch{return ''}};
+const link=(url,label='Consultar referência')=>safeUrl(url)?'<a href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
+const num=e=>String(e.id).padStart(3,'0');
+const cards=e=>e.cases.map(c=>{
+  let [name,region,kind,theme,value,label,desc,limit,app,url,extra]=c;
+  return '<article class="case"><div class="case-top"><span class="pill">'+esc(kind)+'</span><span class="tagline">'+esc(region)+' · '+esc(theme)+'</span></div><h3>'+esc(name)+'</h3><div class="number"><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span></div><p>'+esc(desc)+'</p><div class="detail">'+(extra?.methodology?'<h4>Metodologia</h4><p>'+esc(extra.methodology)+'</p>':'')+'<h4>Limitações</h4><p>'+esc(limit)+'</p><h4>Aplicação</h4><p>'+esc(app)+'</p></div>'+link(url)+(extra?.sources||[]).map(x=>link(x.url,x.label||'Fonte complementar')).join('')+'</article>';
+}).join('\n');
+const issues=editions.map(e=>'<section class="static-issue" id="edicao-'+num(e)+'"><article class="lead"><div class="eyebrow">Edição #'+num(e)+' · '+esc(e.date)+'</div><h2>'+esc(e.title)+'</h2><p>'+esc(e.summary)+'</p></article><h2>Biblioteca de evidências · '+e.cases.length+' referências</h2><div class="cards">'+cards(e)+'</div><article class="project"><div class="eyebrow">Experimento proposto</div><h3>'+esc(e.project)+'</h3><p>'+esc(e.portfolio)+'</p><p>'+esc(e.design)+'</p><ul>'+e.kpis.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Governança e qualidade</h3><p>'+esc(e.guardrails)+'</p></article>'+(e.sections||[]).map(s=>'<article class="panel"><h3>'+esc(s.title)+'</h3>'+s.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</article>').join('')+(e.charts||[]).map(c=>'<article class="panel"><h3>'+esc(c.title)+'</h3><ul>'+c.rows.map(row=>'<li>'+esc(row[0])+': '+esc(row[2])+'</li>').join('')+'</ul><p>'+esc(c.foot)+'</p></article>').join('')+'</section>').join('\n');
+const total=editions.reduce((n,e)=>n+e.cases.length,0);
+const archive='<section class="static-archive" aria-label="Biblioteca completa"><h2>Todas as edições</h2><p>'+editions.length+' edições · '+total+' referências. Leitura integral sem JavaScript.</p><nav class="static-nav" aria-label="Edições">'+editions.map(e=>'<a href="#edicao-'+num(e)+'">Edição #'+num(e)+' · '+esc(e.date)+'</a>').join('')+'</nav>'+issues+'<article class="panel"><h2>Simulador de impacto — exemplo ilustrativo</h2><p>Saldo R$ 1 milhão; recuperação bruta atual 10%; custo R$ 20 mil; ganho relativo de recuperação de 5%; redução de custo de 15%.</p><div class="result"><div><small>Net Recovery atual</small><b>R$ 80.000</b></div><div><small>Net Recovery hipotético</small><b>R$ 88.000</b></div><div><small>Incremento líquido</small><b>R$ 8.000</b></div><div><small>Variação líquida</small><b>10%</b></div></div><p class="foot">O cálculo interativo requer JavaScript. Estes valores são hipóteses, não previsão. Net Recovery simplificado = recebimentos menos custo total informado.</p></article></section>';
+let html=fs.readFileSync(input,'utf8');const marker=/<!-- STATIC_ARCHIVE_START -->[\s\S]*?<!-- STATIC_ARCHIVE_END -->/;
+if(!marker.test(html))throw Error('Marcadores de arquivo estático não encontrados');
+html=html.replace(marker,()=> '<!-- STATIC_ARCHIVE_START -->\n'+archive+'\n<!-- STATIC_ARCHIVE_END -->').replace(/(<span id="archive-date">)[^<]*(<\/span>)/,(_,a,b)=>a+'Última edição · '+esc(editions.at(-1).date)+b);
+fs.writeFileSync(input,html);
+console.log('Arquivo estático: '+editions.length+' edições, '+total+' referências.');
