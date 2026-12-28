@@ -4,14 +4,15 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname,file),'utf8');
 const elements = new Map();
-const defaults = {balance:'1000000',rate:'10',cost:'20000',lift:'5',saving:'15'};
+const defaults = {balance:'1000000',rate:'10',cost:'20000',lift:'5',saving:'15',setup:'0',ongoing:'0'};
 function get(id) {
-  if (!elements.has(id)) elements.set(id,{value:defaults[id]||'',innerHTML:'',textContent:'',insertAdjacentHTML(_,s){this.innerHTML+=s},setAttribute(){},addEventListener(){}});
+  if (!elements.has(id)) elements.set(id,{value:defaults[id]||'',innerHTML:'',textContent:'',insertAdjacentHTML(_,s){this.innerHTML+=s},setAttribute(){},addEventListener(){},querySelector(){return null}});
   return elements.get(id);
 }
 const ctx = vm.createContext({window:{},document:{getElementById:get,querySelectorAll(){return[]}},history:{replaceState(){}},location:{hash:''},URL,Intl});
 const run = code => vm.runInContext(code,ctx,{timeout:3000});
 run(read('data.js'));
+run(read('evidence.js'));
 const editions=ctx.window.RADAR;
 assert.ok(Array.isArray(editions)&&editions.length>=3);
 const ids = editions.map(e=>e.id);
@@ -53,5 +54,45 @@ get('search').value='__no_such_case__';run('renderCards()');assert.equal(count()
 get('search').value='';get('region').value='Brasil';run('renderCards()');
 assert.equal(count(),editions.flatMap(e=>e.cases).filter(c=>c[1]==='Brasil').length);
 assert.match(get('results').innerHTML,/88\.000/);
+const route=hash=>JSON.parse(JSON.stringify(run('parseRoute('+JSON.stringify(hash)+')')));
+assert.deepEqual(route(''),{view:'home',active:0,part:'resumo'});
+assert.deepEqual(route('#biblioteca'),{view:'reading',active:0,part:'casos'});
+assert.deepEqual(route('#simulador'),{view:'sim',active:0,part:'resumo'});
+for(const e of editions){
+  assert.deepEqual(route('#'+e.id),{view:'reading',active:e.id,part:'resumo'});
+  assert.deepEqual(route('#'+e.id+'/casos'),{view:'reading',active:e.id,part:'casos'});
+  assert.deepEqual(route('#'+e.id+'/aplicar'),{view:'reading',active:e.id,part:'aplicar'});
+}
+assert.match(get('tabs').innerHTML,/MAIS RECENTE/);
+assert.ok(get('tabs').innerHTML.indexOf('data-route="'+editions.at(-1).id+'"')<get('tabs').innerHTML.indexOf('data-route="'+editions[0].id+'"'));
+
+get('region').value=''; get('theme').value='Recuperação';run('renderCards()');
+assert.equal(count(),editions.flatMap(e=>e.cases).filter(c=>c[3]==='Recuperação').length);
+assert.match(get('goal-plan').innerHTML,/dinheiro recebido/);
+assert.equal(get('visuals').innerHTML,'');assert.equal(get('applications').innerHTML,'');
+get('theme').value=''; get('channel').value='WhatsApp';run('renderCards()');
+assert.equal(count(),editions.flatMap(e=>e.cases).filter(c=>(c[10]?.canais||[c[10]?.canal]).includes('WhatsApp')).length);
+get('channel').value='';get('aging').value='5–15 dias';run('renderCards()');assert.equal(count(),1);
+get('aging').value='';get('search').value='pagamento';run('renderCards()');assert.ok(count()>0);
+run('setActive(0)');assert.equal(count(),total);
+assert.match(get('cards').innerHTML,/Cuidado ao interpretar/);assert.match(get('cards').innerHTML,/Faixa de atraso/);
+get('lift').value='-2';run('simulate()');assert.match(get('results').innerHTML,/81\.000/);
+get('lift').value='5';get('setup').value='12000'; get('ongoing').value='2000';run('simulate()');
+assert.match(get('results').innerHTML,/86\.000/);assert.match(get('results').innerHTML,/2 meses/);
+get('ongoing').value='9000';run('simulate()');assert.match(get('results').innerHTML,/Sem retorno neste cenário/);
+get('setup').value='0';get('ongoing').value='0';
 get('saving').value='101';run('simulate()');assert.match(get('results').textContent,/Revise/);
+// Validate the view switches and the selected edition in the actual JS logic.
+for(const el of elements.values())el.querySelector=()=>null;
+ctx.document.documentElement={dataset:{},classList:{add(){}}};ctx.window.scrollTo=()=>{};
+function go(hash){ctx.location.hash=hash;run('showRoute()');}
+go('');assert.equal(get('home-view').hidden,false);assert.equal(get('reading-view').hidden,true);assert.equal(get('sim-view').hidden,true);
+for(const e of editions){
+ go('#'+e.id);assert.equal(get('home-view').hidden,true);assert.equal(get('reading-view').hidden,false);assert.equal(get('summary-view').hidden,false);assert.equal(get('cases-view').hidden,true);assert.equal(get('practice-view').hidden,true);assert.ok(get('reading-title').innerHTML.includes(e.title));
+ go('#'+e.id+'/casos');assert.equal(get('summary-view').hidden,true);assert.equal(get('cases-view').hidden,false);assert.equal(get('practice-view').hidden,true);assert.equal(count(),e.cases.length);
+ go('#'+e.id+'/aplicar');assert.equal(get('cases-view').hidden,true);assert.equal(get('practice-view').hidden,false);assert.ok(get('applications').innerHTML.includes(e.project));
+}
+go('#biblioteca');assert.equal(get('cases-view').hidden,false);assert.equal(count(),total);
+go('#simulador');assert.equal(get('home-view').hidden,true);assert.equal(get('reading-view').hidden,true);assert.equal(get('sim-view').hidden,false);
+go('#edicoes');assert.equal(get('home-view').hidden,false);assert.equal(get('reading-view').hidden,true);
 console.log('OK: '+editions.length+' edições, '+total+' referências; abas, busca, filtros, simulador e esquema de dados.');
