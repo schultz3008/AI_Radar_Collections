@@ -518,5 +518,284 @@ window.RADAR = [
         }
       ]
     ]
+  },
+  {
+    "id": 4,
+    "date": "01/01/2027",
+    "title": "A inteligência por trás da negociação",
+    "summary": "A inteligência de cobrança pode melhorar a capacidade de negociação, não apenas substituir operadores ou multiplicar contatos. Estudos experimentais apontam oportunidades para orientar a próxima ação, personalizar abordagens e preservar limites financeiros. Benchmarks reforçam a necessidade de simular clientes diferentes e validar as decisões de agentes. Os resultados são específicos de cada estudo; não significam ganhos garantidos em produção.",
+    "project": "Negociação inteligente com autonomia controlada",
+    "portfolio": "Garantia locatícia — contas elegíveis, inicialmente atraso inicial",
+    "design": "Randomizar por cliente: 50% estratégia vigente (controle) e 50% negociação multiagente (tratamento). Estratificar por saldo, atraso e propensão; manter a mesma política financeira. Dimensionar a amostra previamente; medir recebimentos em 30 e 60 dias e reincidência em 90 dias. Hipótese: personalizar sem ampliar os limites de concessão aumenta recuperação líquida sem elevar riscos.",
+    "kpis": [
+      "Recuperação líquida: hipótese +5% relativa",
+      "Conversão acordo → pagamento: hipótese +10% relativa",
+      "Custo por real recuperado: hipótese −15% relativa",
+      "Contatos por pagamento: hipótese −20% relativa",
+      "Reclamações: sem aumento",
+      "Ofertas fora da política: zero"
+    ],
+    "guardrails": "Autenticar antes de revelar informações sobre dívida; validar ofertas com regras determinísticas e consultar sistemas oficiais; limitar frequência e abordagem, sem constrangimento; suspender automação para analisar contestação; encaminhar vulnerabilidades e exceções a especialistas. Minimizar dados, documentar finalidade, base legal e retenção; prever transparência e revisão de decisões exclusivamente automatizadas que afetem interesses do titular, conforme aplicabilidade do art. 20 da LGPD. Observar art. 6º da LGPD e arts. 42 e 71 do CDC, quando aplicáveis; validar com jurídico e privacidade.",
+    "highlights": [
+      [
+        "+23,4%",
+        "Taxa de pagamento",
+        "Decisões de contato orientadas por IA; ganho relativo no experimento"
+      ],
+      [
+        "16 modelos",
+        "Avaliação de agentes",
+        "Benchmark DebtBench"
+      ],
+      [
+        "−63,39%",
+        "Ações de cobrança",
+        "Estratégia otimizada em pesquisa histórica"
+      ],
+      [
+        "13 métricas",
+        "Negociação automatizada",
+        "Framework multiagente MADeN"
+      ]
+    ],
+    "cases": [
+      [
+        "Lu / Li — Large Language Models, Debt Renegotiation, and Contract Enforcement",
+        "Internacional",
+        "Preprint",
+        "Recuperação",
+        "Ganho observado",
+        "Maior recuperação financeira; magnitude não informada no resumo",
+        "Experimento de campo com gestora de ativos inadimplentes na China; negociação por telefone assistida por LLM elevou o dinheiro recebido; mensagens autônomas de LLM generalista superaram as redigidas por humanos. Autorizações de acordo definidas antes da alocação.",
+        "Working paper, contexto específico; magnitude não confirmada no resumo consultado; sem confirmação de revisão por pares.",
+        "Personalizar a conversa, mantendo condições permitidas por conta e bloqueando concessões fora da política.",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7551119",
+        {
+          "canal": "Voz e mensagens",
+          "canais": [
+            "Voz",
+            "Mensagens"
+          ],
+          "fase": "Renegociação",
+          "periodo": "Publicado 02/10/2026; revisão 17/12/2026",
+          "amostra": "Não informada no resumo consultado",
+          "metodo": "Experimento de campo que varia geração, entrega e escopo das respostas, com autoridade de negociação por conta fixada anteriormente.",
+          "indicador": "Dinheiro recebido",
+          "acao": "Testar negociação com limites fixos"
+        }
+      ],
+      [
+        "Yijun Zhou — Artificial Intelligence and Debt Collection",
+        "Internacional",
+        "Preprint",
+        "Recuperação",
+        "+23,4%",
+        "Taxa relativa de pagamento versus decisões humanas",
+        "Um experimento randomizado de cobrança não judicial nos Países Baixos mostrou maior taxa de pagamento com decisões algorítmicas de contato. O algoritmo extraiu sinais preditivos de notas não estruturadas de atendentes.",
+        "Pesquisa de decisão de contato, não prova de agente conversacional autônomo; working paper, revisado em 16/01/2025.",
+        "Extrair sinais de históricos para recomendar próxima ação, mantendo supervisão e avaliação causal.",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4905228",
+        {
+          "canal": "Voz",
+          "canais": [
+            "Voz"
+          ],
+          "fase": "Cobrança não judicial",
+          "periodo": "Revisado em 16/01/2025",
+          "amostra": "Não informada no resumo consultado",
+          "metodo": "Experimento randomizado: decisões de contato por algoritmo em comparação com operadores.",
+          "indicador": "Taxa de pagamento — ganho relativo, não pontos percentuais",
+          "acao": "Testar priorização de contato",
+          "sources": [
+            {
+              "label": "Página de pesquisa do autor",
+              "url": "https://sites.google.com/view/yijunzhou/research"
+            }
+          ]
+        }
+      ],
+      [
+        "Yang et al. — DebtBench e DebtGPT",
+        "Internacional",
+        "Estudo independente",
+        "Experiência",
+        "16 modelos",
+        "LLMs avaliados no benchmark",
+        "Benchmark com perfis comportamentais diversificados. DebtGPT superou os modelos abertos de referência e teve desempenho comparável ao GPT-4o no ambiente experimental. Trabalho publicado nos anais ACL 2026.",
+        "Resultados em ambiente simulado não demonstram recuperação financeira em produção; avaliar riscos de personalização com dados reais.",
+        "Construir personas sintéticas de teste, variando dificuldade, intenção, compreensão e comportamento, antes de liberar agentes a clientes.",
+        "https://aclanthology.org/2026.acl-long.232/",
+        {
+          "canal": "Diálogo simulado",
+          "canais": [
+            "Diálogo simulado"
+          ],
+          "fase": "Avaliação pré-produção",
+          "periodo": "ACL 2026; referência de julho/2026",
+          "amostra": "16 LLMs",
+          "metodo": "Benchmark computacional com perfis e comparação de modelos; agente treinado para conciliar recuperação e experiência.",
+          "indicador": "Desempenho no benchmark, não dinheiro recebido",
+          "acao": "Criar testes de personas sintéticas",
+          "sources": [
+            {
+              "label": "Código e dados indicados na publicação",
+              "url": "https://github.com/yyuhhhh13/DebtNegotiation"
+            }
+          ]
+        }
+      ],
+      [
+        "Ma et al. — When is AI Superior to Human?",
+        "Internacional",
+        "Estudo independente",
+        "Experiência",
+        "Maior taxa",
+        "Combinação IA + informações não identificáveis",
+        "Experimento randomizado em lembretes por SMS de serviços pós-pagos. Entre as condições testadas, remetente identificado como IA e informações não pessoalmente identificáveis tiveram a maior taxa de pagamento.",
+        "Artigo curto de ICIS 2025, contexto de SMS; resumo não informa magnitude do ganho.",
+        "Testar mensagens menos invasivas; não revelar dívida a terceiros ou detalhes antes de autenticação.",
+        "https://aisel.aisnet.org/icis2025/cyb_security/cyb_security/14/",
+        {
+          "canal": "SMS",
+          "canais": [
+            "SMS"
+          ],
+          "fase": "Lembretes de pagamento",
+          "periodo": "14/12/2025",
+          "amostra": "Não informada no resumo consultado",
+          "metodo": "Experimento de campo randomizado, variando identidade do remetente e tipo de informação no SMS.",
+          "indicador": "Taxa de pagamento por combinação experimental",
+          "acao": "Testar proteção de privacidade"
+        }
+      ],
+      [
+        "Wang et al. — Multi-Agent Debt Negotiation (MADeN)",
+        "Internacional",
+        "Preprint",
+        "Governança",
+        "13 métricas",
+        "Quatro dimensões de avaliação",
+        "Os autores observaram concessões excessivas em LLMs e propuseram arquitetura com planejamento e julgamento das decisões para melhorar a negociação. Avaliaram técnicas de pós-treinamento.",
+        "Preprint, experimentos computacionais, sem retorno financeiro comprovado em carteira real.",
+        "Separar negociação da autorização: validador de política determinístico bloqueia descontos e condições indevidas.",
+        "https://arxiv.org/abs/2502.18228",
+        {
+          "canal": "Diálogo simulado",
+          "canais": [
+            "Diálogo simulado"
+          ],
+          "fase": "Negociação e avaliação",
+          "periodo": "25/02/2025",
+          "amostra": "13 métricas em quatro dimensões",
+          "metodo": "Framework experimental de avaliação e arquitetura multiagente de planejamento e julgamento.",
+          "indicador": "Métricas de avaliação, não recuperação real",
+          "acao": "Validar ofertas fora do LLM"
+        }
+      ],
+      [
+        "Yang et al. — Personalizing Debt Collections",
+        "Internacional",
+        "Estudo independente",
+        "Eficiência",
+        "−63,39%",
+        "Ações na estratégia otimizada",
+        "Referência histórica ICIS 2020: aprendizado por reforço para personalizar cobrança e reduzir intervenções redundantes. A estratégia otimizada sugeriu 63,39% menos ações; os autores também relatam melhoria de recuperação e experimento de campo.",
+        "Anterior aos agentes generativos; redução de ações não é redução equivalente de custos, nem efeito garantido em outras carteiras.",
+        "Medir produtividade marginal de cada tentativa, reduzindo recontatos sem comprometer recebimentos.",
+        "https://aisel.aisnet.org/icis2020/hci_artintel/hci_artintel/18/",
+        {
+          "canal": "Estratégia de contato",
+          "canais": [
+            "Estratégia de contato"
+          ],
+          "fase": "Cobrança de empréstimos",
+          "periodo": "14/12/2020 — referência histórica",
+          "amostra": "Não informada no resumo consultado",
+          "metodo": "Aprendizado por reforço com dados detalhados e experimento de campo para validar valor econômico.",
+          "indicador": "Número de ações na estratégia otimizada",
+          "acao": "Testar redução de contatos redundantes"
+        }
+      ]
+    ],
+    "charts": [
+      {
+        "title": "Zhou · taxa de pagamento (índice relativo)",
+        "rows": [
+          [
+            "Decisão humana",
+            100,
+            "100 (base)",
+            "base"
+          ],
+          [
+            "Decisão algorítmica",
+            123.4,
+            "123,4"
+          ]
+        ],
+        "max": 130,
+        "foot": "Índice normalizado (humano=100) com ganho relativo de 23,4% reportado; não são taxas absolutas. Working paper."
+      },
+      {
+        "title": "Yang et al. · ações de cobrança (índice relativo)",
+        "rows": [
+          [
+            "Referência",
+            100,
+            "100 (base)",
+            "base"
+          ],
+          [
+            "Otimizada",
+            36.61,
+            "36,61"
+          ]
+        ],
+        "max": 100,
+        "foot": "Índice calculado a partir de 63,39% menos ações na estratégia otimizada do estudo de 2020. Não equivale a redução de custo."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Arquitetura proposta: cinco funções",
+        "paragraphs": [
+          "Dados e histórico (CRM, pagamentos, contatos) → estrategista (canal, momento, abordagem) → negociador (intenção e solução) → validador determinístico de políticas → executor (formalização e acompanhamento). Exceções são encaminhadas a especialista humano; auditoria e qualidade acompanham toda a jornada.",
+          "O validador não deve depender exclusivamente de outro LLM: a autonomia conversacional deve ser separada da autorização financeira."
+        ]
+      },
+      {
+        "title": "Aplicação em garantia locatícia",
+        "paragraphs": [
+          "Ativo 1–30: personalização de lembretes e prevenção de contatos excessivos. Ativo 31–90: identificar impedimentos e negociar com assistência. Ativo 90+: analisar histórico e sustentabilidade de propostas.",
+          "Contratos finalizados: avaliar alternativas elegíveis e capacidade de pagamento sem inferir dados sensíveis. Casos judicializados: triagem e atendimento humano, com controles jurídicos específicos. Ajustar autonomia à complexidade e ao risco."
+        ]
+      },
+      {
+        "title": "Simulação financeira ilustrativa",
+        "paragraphs": [
+          "Saldo R$ 1 milhão; recuperação atual 10%; custo atual R$ 20 mil; ganho relativo de recuperação 5%; economia de custo 15%; custo adicional mensal de IA R$ 3 mil; implantação R$ 0 neste exemplo.",
+          "Líquido atual = R$ 100 mil − R$ 20 mil = R$ 80 mil. Líquido projetado = R$ 105 mil − R$ 17 mil − R$ 3 mil = R$ 85 mil. Incremento: R$ 5 mil (+6,25%). Utilize o simulador do Radar para variar todos os parâmetros e incluir implantação e manutenção reais. Valores fictícios, não previsão."
+        ]
+      },
+      {
+        "title": "Qualidade e controles",
+        "paragraphs": [
+          "Monitorar erros críticos, propostas fora da política, identificação, reclamações e recontatos; validar dados e ofertas contra sistemas oficiais. Revisar contestação e casos vulneráveis com especialista. Documentar finalidade, base legal, minimização, retenção e mecanismos de revisão aplicáveis.",
+          "Referências legais: LGPD (Lei 13.709/2018, arts. 6º e 20) e CDC (Lei 8.078/1990, arts. 42 e 71, quando aplicáveis). Alinhar controles com jurídico e privacidade."
+        ]
+      },
+      {
+        "title": "Insight estratégico da semana",
+        "paragraphs": [
+          "A vantagem competitiva pode estar menos no agente que melhor conversa e mais na estrutura que controla, avalia e direciona decisões. O conhecimento dos negociadores pode orientar políticas, testes e critérios de qualidade reutilizáveis; qualidade torna-se parte da construção da negociação, não apenas auditoria posterior."
+        ]
+      },
+      {
+        "title": "Nota editorial",
+        "paragraphs": [
+          "Esta edição privilegia evidências acadêmicas; não inclui novos cases brasileiros por falta de fontes primárias inéditas suficientemente verificáveis na pesquisa. Referências de 2020 e 2025 são históricas, não notícias da semana. Os ganhos de pilotos propostos são hipóteses; resultados dos estudos não são comparáveis entre si nem universalizáveis."
+        ]
+      }
+    ]
   }
 ];
